@@ -1,4 +1,4 @@
-import {useState,useEffect} from 'react';
+import {useState,useEffect} from 'react';import {AUTHOR} from './api.js';
 import {HashRouter,Routes,Route,Link,useNavigate,useParams,Navigate} from 'react-router-dom';
 import Stopwatch from './tools/Stopwatch.jsx';import Calc from './tools/Calc.jsx';import Currency from './tools/Currency.jsx';import Weather from './tools/Weather.jsx';
 import Units from './tools/Units.jsx';import News from './tools/News.jsx';import Calendar from './tools/Calendar.jsx';import Ramadan from './tools/Ramadan.jsx';
@@ -40,7 +40,7 @@ function ToolPage(){
   return <div className="pt-4"><button className="btn-soft mb-3" onClick={()=>nav('/')}>← All tools</button>
     <div className="d-flex align-items-center gap-3 mb-4"><span className="ico" style={{'--c':t.c}}>{t.icon}</span><div><h1 className="h2 m-0">{t.name}</h1><div className="text-muted">{t.d}</div></div></div><t.C/></div>}
 export default function App(){
-  const[dark,setDark]=useState(()=>matchMedia('(prefers-color-scheme: dark)').matches);const nav=()=>{};
+  const[dark,setDark]=useState(()=>matchMedia('(prefers-color-scheme: dark)').matches);
   useEffect(()=>{document.documentElement.setAttribute('data-bs-theme',dark?'dark':'light')},[dark]);
   return <HashRouter>
     <nav className="nav-glass sticky-top"><div className="container d-flex align-items-center justify-content-between py-2">
@@ -49,4 +49,4 @@ export default function App(){
         <ul className="dropdown-menu dropdown-menu-end rounded-4 p-2">{TOOLS.map(t=><li key={t.id}><Link className="dropdown-item rounded-3" to={'/'+t.id}>{t.icon} {t.name}</Link></li>)}</ul></div>
         <button className="btn-soft py-2" aria-label="Toggle dark mode" onClick={()=>setDark(!dark)}>{dark?'☀️':'🌙'}</button></div></div></nav>
     <main className="container pb-4"><Routes><Route path="/" element={<Home/>}/><Route path="/:id" element={<ToolPage/>}/></Routes>
-      <footer className="foot text-center">© {new Date().getFullYear()} ToolVerse. Developed by <a href="https://www.linkedin.com/in/wajidzahoor95" target="_blank" rel="noopener noreferrer" className="fw-bold text-decoration-none" style={{color:'var(--brand)'}}>Wajid Khan</a></footer></main></HashRouter>}
+      <footer className="foot text-center">© {new Date().getFullYear()} ToolVerse. Developed by <a href={AUTHOR.url} target="_blank" rel="noopener noreferrer" className="fw-bold text-decoration-none" style={{color:'var(--brand)'}}>{AUTHOR.name}</a></footer></main></HashRouter>}

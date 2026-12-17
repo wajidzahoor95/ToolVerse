@@ -1,5 +1,5 @@
 import {useState,useEffect,useMemo} from 'react';
-import {ramadan,addDays,iso,t12,useLoc,LocationPicker,Load,Err} from '../common.jsx';
+import {ramadan,addDays,iso,t12,useLoc,LocationPicker,Load,Err} from '../common.jsx';import {api} from '../api.js';
 const G=(d,o)=>new Intl.DateTimeFormat('en-US',{timeZone:'UTC',...o}).format(d);
 const mins=s=>{const[h,m]=s.slice(0,5).split(':').map(Number);return h*60+m};
 export default function Ramadan(){
@@ -7,7 +7,7 @@ export default function Ramadan(){
   const info=useMemo(()=>ramadan(year,off),[year,off]);
   useEffect(()=>{let ok=true;setT({loading:true});
     const ms=[...new Set(Array.from({length:info.days},(_,i)=>{const d=addDays(info.start,i);return d.getUTCFullYear()+'/'+(d.getUTCMonth()+1)}))];
-    Promise.all(ms.map(m=>{const[y,mo]=m.split('/');return fetch(`/api/prayer?lat=${loc.lat}&lon=${loc.lon}&year=${y}&month=${mo}&method=${loc.tz==='Asia/Karachi'?1:3}`).then(r=>{if(!r.ok)throw 0;return r.json()})}))
+    Promise.all(ms.map(m=>{const[y,mo]=m.split('/');return fetch(api(`/api/prayer?lat=${loc.lat}&lon=${loc.lon}&year=${y}&month=${mo}&method=${loc.tz==='Asia/Karachi'?1:3}`)).then(r=>{if(!r.ok)throw 0;return r.json()})}))
       .then(rs=>{const map=Object.assign({},...rs);ok&&setT({map})}).catch(()=>ok&&setT({error:true}));
     return()=>{ok=false}},[info,loc]);
   const tk=new Date().toLocaleDateString('en-CA',{timeZone:loc.tz});

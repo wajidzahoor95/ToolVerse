@@ -1,5 +1,4 @@
-import {useState,useEffect,useRef,useMemo} from 'react';
-import {useFetch,Err,Load} from '../common.jsx';
+import {useState} from 'react';
 const UNITS={Length:{m:1,km:1000,cm:.01,mile:1609.344,ft:.3048,inch:.0254},Weight:{kg:1,g:.001,lb:.45359237,oz:.0283495},Temperature:{'°C':0,'°F':0,K:0},Speed:{'m/s':1,'km/h':.277778,mph:.44704}};
 function Units(){
   const[cat,setCat]=useState('Length'),[v,setV]=useState(1),[a,setA]=useState('km'),[b,setB]=useState('mile');

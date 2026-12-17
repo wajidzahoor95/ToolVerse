@@ -1,0 +1,9 @@
+# Netlify hosts ONLY the website (client). The API runs on Render.
+# In Netlify > Site settings > Environment variables add:
+#   VITE_API_URL = https://<your-render-service>.onrender.com   (no trailing slash)
+[build]
+  command = "npm --prefix client ci && npm --prefix client run build"
+  publish = "client/dist"
+
+[build.environment]
+  NODE_VERSION = "22"

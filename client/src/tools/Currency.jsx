@@ -1,4 +1,4 @@
-import {useState,useEffect,useRef,useMemo} from 'react';
+import {useState} from 'react';
 import {useFetch,Err,Load} from '../common.jsx';
 function Currency(){
   const{data,error,loading}=useFetch('/api/currency',[]);

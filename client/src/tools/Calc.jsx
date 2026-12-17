@@ -1,5 +1,4 @@
-import {useState,useEffect,useRef,useMemo} from 'react';
-import {useFetch,Err,Load} from '../common.jsx';
+import {useState} from 'react';
 function evalExpr(s,deg){
   let x=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/π/g,'(PI)').replace(/\^/g,'**').replace(/√/g,'sqrt').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');
   const names=['asin','acos','atan','sin','cos','tan','log','ln','sqrt','abs','exp','fact','PI','E'];

@@ -1,7 +1,7 @@
-import {useState,useEffect} from 'react';
+import {useState,useEffect} from 'react';import {api} from './api.js';
 export const useFetch=(url,deps)=>{const[s,set]=useState({loading:true});
   useEffect(()=>{let ok=true;set({loading:true});
-    fetch(url).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>ok&&set({data:d})).catch(()=>ok&&set({error:true}));
+    fetch(api(url)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>ok&&set({data:d})).catch(()=>ok&&set({error:true}));
     return()=>{ok=false}},deps);return s};
 export const Err=()=><div className="alert alert-warning rounded-4">Couldn't load live data. Check your internet connection and try again.</div>;
 export const Load=()=><div className="d-grid gap-3"><div className="skel"/><div className="skel"/></div>;
@@ -32,12 +32,12 @@ export function LocationPicker({loc,setLoc}){
   useEffect(()=>{const i=setInterval(()=>setNow(new Date()),1000);return()=>clearInterval(i)},[]);
   const f=o=>now.toLocaleString('en-US',{timeZone:loc.tz,...o});
   const search=async e=>{e.preventDefault();if(!q.trim())return;setMsg('');
-    try{const r=await(await fetch('/api/geocode?q='+encodeURIComponent(q.trim()))).json();
+    try{const r=await(await fetch(api('/api/geocode?q='+encodeURIComponent(q.trim())))).json();
       if(!r.name)return setMsg('City not found. Try another spelling.');
       setLoc({name:r.name,lat:r.lat,lon:r.lon,tz:r.tz});setQ('')}catch{setMsg('Search failed. Check your connection.')}};
   const gps=()=>{setMsg('');navigator.geolocation?navigator.geolocation.getCurrentPosition(async p=>{
     const{latitude:lat,longitude:lon}=p.coords;let name='My location',tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
-    try{const r=await(await fetch(`/api/reverse?lat=${lat}&lon=${lon}`)).json();name=r.name||name;tz=r.tz||tz}catch{}
+    try{const r=await(await fetch(api(`/api/reverse?lat=${lat}&lon=${lon}`))).json();name=r.name||name;tz=r.tz||tz}catch{}
     setLoc({name,lat,lon,tz})},()=>setMsg('Location permission was denied. Pick a city instead.')):setMsg('This browser has no location support.')};
   const sel=CITIES.find(c=>c.name===loc.name)?loc.name:'';
   return <div className="row g-3 mb-4">

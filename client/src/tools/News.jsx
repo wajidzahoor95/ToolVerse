@@ -1,11 +1,11 @@
 import {useState,useEffect} from 'react';
-import {Load} from '../common.jsx';
+import {Load} from '../common.jsx';import {api} from '../api.js';
 const CATS=['general','business','entertainment','health','science','sports','technology'],COUNTRIES={pk:'Pakistan',us:'USA',gb:'UK',in:'India',ae:'UAE',au:'Australia',ca:'Canada'};
 export default function News(){
   const[cat,setCat]=useState('general'),[co,setCo]=useState('pk'),[page,setPage]=useState(1),[arts,setArts]=useState([]),[more,setMore]=useState(false),[st,setSt]=useState('load'),[src,setSrc]=useState('');
   useEffect(()=>{setPage(1);setArts([])},[cat,co]);
   useEffect(()=>{let ok=true;setSt('load');
-    fetch(`/api/news?category=${cat}&country=${co}&page=${page}`).then(r=>{if(!r.ok)throw 0;return r.json()})
+    fetch(api(`/api/news?category=${cat}&country=${co}&page=${page}`)).then(r=>{if(!r.ok)throw 0;return r.json()})
       .then(d=>{if(!ok)return;setArts(a=>page===1?d.articles:[...a,...d.articles]);setMore(d.hasMore);setSrc(d.source);setSt('ok')}).catch(()=>ok&&setSt('err'));
     return()=>{ok=false}},[cat,co,page]);
   return <div className="panel" style={{'--c':'#ef4444'}}>

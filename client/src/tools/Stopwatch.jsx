@@ -1,5 +1,4 @@
-import {useState,useEffect,useRef,useMemo} from 'react';
-import {useFetch,Err,Load} from '../common.jsx';
+import {useState,useEffect,useRef} from 'react';
 function Stopwatch(){
   const[ms,setMs]=useState(0),[run,setRun]=useState(false),[laps,setLaps]=useState([]);
   const base=useRef(0);
