@@ -15,7 +15,7 @@ services:
         value: production
       - key: TRUST_PROXY
         value: "1"
-      - key: CLIENT_ORIGIN      # your Netlify URL, e.g. https://your-site.netlify.app
+      - key: https://tooolverse.netlify.app      # your Netlify URL, e.g. https://your-site.netlify.app
         sync: false
       - key: FREENEWS_API_KEY   # secret
         sync: false
